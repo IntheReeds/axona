@@ -232,6 +232,7 @@
 
 /* ---------- 5. Division sheet ---------- */
 .axona-division-sheet .window-content { padding: 0.5rem; gap: 0.5rem; border: 10px solid transparent; border-image: url("../assets/ui/border_golden.png") 8 stretch; }
+.axona-division-sheet { max-height: 95vh; }
 .axona-division-field { display: flex; align-items: center; gap: 0.5rem; }
 .axona-division-field select { flex: 1; min-width: 0; background: url("../assets/ui/unitpanel.png") center / 100% 100% no-repeat; border: 0; }
 .axona-division-icon { flex: 0 0 auto; width: 24px; height: 24px; object-fit: contain; }
@@ -247,7 +248,7 @@
 .axona-commander-name { min-width: 0; padding: 4px 0.5rem 0.1rem; overflow-wrap: anywhere; text-align: right; font-weight: bold; color: #18161B; background: url("../assets/ui/parchment_label_1.png") center / 100% 100% no-repeat; border: 0; }
 
 /* Members */
-.axona-division-members { display: flex; flex-direction: column; gap: 0.25rem; max-height: 20rem; overflow-y: auto; }
+.axona-division-members { display: flex; flex-direction: column; gap: 0.25rem; }
 .axona-division-member { position: relative; display: flex; align-items: center; gap: 0.5rem; padding: 0.25rem 2rem 0.25rem 0.25rem; background: url("../assets/ui/unitpanel.png") center / 100% 100% no-repeat; }
 .axona-division-member.shattered { background-image: url("../assets/ui/unitpanel_white.png"); color: #000; }
 .axona-division-member[draggable="true"] { cursor: grab; }
@@ -307,15 +308,22 @@
 /* Units */
 .axona-army-units { margin-left: 18px; padding: 0.5rem 0 0 1rem; border-left: 1px solid currentColor; }
 .axona-army-unit { position: relative; margin-bottom: 0.5rem; }
-.axona-army-unit > strong { display: block; margin-left: 0.5rem; }
+.axona-army-unit > strong { display: block; height: 1.25rem; margin-left: 0.5rem; line-height: 1.25rem; }
 .axona-army-unit[draggable="true"] { cursor: grab; }
 .axona-army-unit.axona-dragging { opacity: 0.5; cursor: grabbing; }
 .axona-army-unit.axona-drop-before { box-shadow: inset 0 2px currentColor; }
 .axona-army-unit.axona-drop-after { box-shadow: inset 0 -2px currentColor; }
 .axona-army-unit .axona-army-entry { position: relative; justify-content: flex-start; height: auto; min-height: 40px; padding: 0; }
 .axona-army-unit .axona-army-entry::before { content: ""; position: absolute; top: 50%; left: calc(-1rem - 1px); width: calc(1rem + 1px); border-top: 1px solid currentColor; pointer-events: none; }
+/* A parent with subunits sends the trunk down from the middle of its entry, through its HP row, to the first subunit. */
+.axona-army-unit:not(.axona-army-subunit):has(+ .axona-army-subunit) .axona-army-entry::after { content: ""; position: absolute; top: 50%; bottom: 0; left: calc(-1px); border-left: 1px solid currentColor; pointer-events: none; }
+.axona-army-unit:not(.axona-army-subunit):has(+ .axona-army-subunit) .axona-army-hp { position: relative; }
+.axona-army-unit:not(.axona-army-subunit):has(+ .axona-army-subunit) .axona-army-hp::before { content: ""; position: absolute; top: 0; bottom: -0.5rem; left: calc(-0.25rem - 1px); border-left: 1px solid currentColor; pointer-events: none; }
 .axona-army-subunit { margin-left: 1rem; }
-.axona-army-subunit::before { content: ""; position: absolute; top: -0.5rem; left: -1rem; height: calc(0.5rem + 20px); border-left: 1px solid currentColor; pointer-events: none; }
+/* The trunk runs from the parent down to each subunit's tick. The marker row above the entry has a fixed height so the line can reach the tick. */
+.axona-army-subunit .axona-army-entry::after { content: ""; position: absolute; top: calc(-1.25rem - 0.5rem); bottom: 50%; left: calc(-1rem - 1px); border-left: 1px solid currentColor; pointer-events: none; }
+/* A subunit followed by another keeps the trunk running past its HP bar. */
+.axona-army-subunit:has(+ .axona-army-subunit)::before { content: ""; position: absolute; top: -0.5rem; bottom: -0.5rem; left: calc(-1rem - 1px); border-left: 1px solid currentColor; pointer-events: none; }
 .axona-army-unit .axona-army-entry img { flex-basis: 64px; width: 64px; height: 40px; object-position: left center; }
 .axona-army-unit.axona-size-small .axona-army-entry img { flex-basis: 52px; width: 52px; height: 32px; }
 .axona-army-unit.axona-size-large .axona-army-entry img { flex-basis: 76px; width: 76px; height: 48px; }
